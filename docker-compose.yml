@@ -1,0 +1,31 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_API_KEY: ${APP_API_KEY:?Set APP_API_KEY in .env}
+      LLAMA_BASE_URL: http://llama:8080
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-local-gguf}
+    depends_on:
+      - llama
+    restart: unless-stopped
+
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command:
+      - "-m"
+      - "/models/model.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "-c"
+      - "2048"
+      - "-t"
+      - "2"
+    volumes:
+      - ./models:/models:ro
+    expose:
+      - "8080"
+    restart: unless-stopped

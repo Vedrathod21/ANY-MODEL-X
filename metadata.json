@@ -1,0 +1,5 @@
+{
+  "name": "ANY-MODEL-X",
+  "description": "CPU-first, multi-model inference gateway prototype.",
+  "requestFramePermissions": []
+}

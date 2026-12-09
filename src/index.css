@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core */
+  --cd-black: #030509;
+  --cd-midnight: #080F1D;
+  --cd-surface: #101827;
+
+  /* Typography */
+  --cd-ivory: #F4F3EF;
+  --cd-muted: #929CAB;
+  --cd-silver: #D9E0E8;
+
+  /* Accents */
+  --cd-platinum: #AAB7C8;
+  --cd-gold: #C8A96B;
+  --cd-blue: #315D91;
+  --cd-violet: #6550A0;
+
+  /* Borders */
+  --cd-border: #252F3D;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Cormorant Garamond", Georgia, serif;
+  --cd-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --cd-label: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --cd-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--cd-body);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--cd-heading);
+    text-wrap: balance;
+  }
+
+  .font-mono-label {
+    font-family: var(--cd-label);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature Metallic Gradient Outline Button */
+.cd-btn-metallic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  background:
+    linear-gradient(#080F1D, #080F1D) padding-box,
+    linear-gradient(135deg, rgba(200, 169, 107, 0.85), rgba(170, 183, 200, 0.45), rgba(49, 93, 145, 0.55)) border-box;
+  border: 1px solid transparent;
+  color: #F4F3EF;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+  overflow: hidden;
+}
+
+.cd-btn-metallic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(217, 224, 232, 0.14) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cd-btn-metallic:hover::after {
+  transform: translateX(120%);
+}
+
+.cd-btn-metallic:hover {
+  transform: translateY(-1px);
+}
+
+/* Thin platinum navigation underline */
+.cd-nav-link {
+  position: relative;
+}
+
+.cd-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cd-platinum), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cd-nav-link:hover::after,
+.cd-nav-link:focus-visible::after,
+.cd-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@keyframes cd-orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-orbital-slow {
+  animation: cd-orbital-spin 54s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cd-orbital-slow {
+    animation: none !important;
+  }
+  .cd-btn-metallic,
+  .cd-btn-metallic::after,
+  .cd-nav-link::after {
+    transition: none !important;
+  }
+}

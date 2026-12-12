@@ -6,6 +6,8 @@ import { ModelRegistry } from "./components/ModelRegistry";
 import { ApiInspector } from "./components/ApiInspector";
 import { BrandConstitution } from "./components/BrandConstitution";
 import { GuideView } from "./components/GuideView";
+import heroCitadelImg from "./assets/images/hero_celestial_citadel_1796849359786.jpg";
+import lightRealmImg from "./assets/images/light_realm_sanctuary_1796849360658.jpg";
 
 interface GatewayModelsResponse {
   backend_reachable: boolean;
@@ -87,11 +89,7 @@ export function App() {
         <section className="relative rounded-[14px] overflow-hidden border border-[#AAB7C8]/50 dark:border-[#252F3D] bg-[#080F1D]">
           <div className="absolute inset-0">
             <img
-              src={
-                realm === "dark"
-                  ? "/src/assets/images/hero_celestial_citadel_1796849359786.jpg"
-                  : "/src/assets/images/light_realm_sanctuary_1796849360658.jpg"
-              }
+              src={realm === "dark" ? heroCitadelImg : lightRealmImg}
               alt="Cloud Dynasty celestial architectural horizon"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center opacity-45 dark:opacity-50"
